@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ju-Botelho-Bolsas</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+
+        footer {
+            background-color: #a78b62;
+            color: white;
+            text-align: center;
+            padding: 3px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9em;
+        }
+
+        /* RESET BÁSICO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* FUNDO DA PÁGINA */
+        body {
+            background-color: #f5f0ea;
+            /* bege */
+            color: #4a3f3a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CONTAINER DO PRODUTO */
+        .produto-container {
+            background-color: #fff;
+            width: 90%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* TÍTULO DO PRODUTO */
+        .produto-container h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #e89a8a;
+            /* coral suave */
+            text-align: center;
+        }
+
+        /* DESCRIÇÃO */
+        .produto-container p {
+            font-size: 15px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        /* PREÇO */
+        .preco {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* BOTÃO ADICIONAR AO CARRINHO */
+        .btn-carrinho {
+            background-color: #f4b6a8;
+            color: #4a3f3a;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-carrinho:hover {
+            background-color: #e89a8a;
+            color: white;
+        }
+
+        /* LINK VOLTAR */
+        .voltar {
+            display: block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #e89a8a;
+            font-size: 14px;
+        }
+
+        .voltar:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 480px) {
+            .produto-container {
+                padding: 20px;
+            }
+
+            .produto-container h1 {
+                font-size: 22px;
+            }
+        }
+
+        /* IMAGEM DO PRODUTO */
+        .imagem-produto {
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 3px solid #f4b6a8;
+
+            /* rosa clarinho */
+            img {
+                width: 200px;
+                height: 200px;
+                object-fit: contain;
+                /* mostra a imagem inteira, com espaço vazio se precisar */
+                /* object-fit: cover; --> corta a imagem para preencher totalmente (o que você tinha antes) */
+            }
+
+        }
+    </style>
+      <link rel="shortcut icon" href="./imges/506053733_17843473647514720_6293709816935923438_n.jpg"
+</head>
+<body>
+
+     <header>
+
+    </header>
+
+    <div class="produto-container">
+
+        <!-- IMAGEM DO PRODUTO -->
+        <img src="./imges/images.jpg" alt="Imagem do Produto 2" class="imagem-produto">
+        <h1>Bolsa de Crochê</h1>
+        <p>Bolsa de Crochê, com alça de corrente dourada. <br>Você pode escolher a cor da sua bolsa!</p>
+        <p class="preco">R$ 149,90</p>
+
+        <button class="btn-carrinho" onclick="adicionarAoCarrinho('Produto 2', 149.90)">
+            Adicionar ao carrinho
+        </button>
+
+        <a href="index.html" class="voltar">⬅ Voltar ao catálogo</a>
+    </div>
+
+
+    <img src="" alt="">
+
+
+
+
+    <footer>
+        <p>&copy; 2025 - Meu Site de Produtos</p>
+    </footer>
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+        function abrirCarrinho() {
+            document.getElementById("carrinho-lateral").classList.add("ativo");
+        }
+
+        function fecharCarrinho() {
+            document.getElementById("carrinho-lateral").classList.remove("ativo");
+        }
+
+        function adicionarAoCarrinho(nome, preco) {
+            carrinho.push({ nome, preco });
+            salvarCarrinho();
+            atualizarCarrinho();
+            abrirCarrinho();
+        }
+
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            salvarCarrinho();
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const lista = document.getElementById("lista-carrinho");
+            const totalTexto = document.getElementById("total");
+
+            lista.innerHTML = "";
+            let total = 0;
+
+            carrinho.forEach((item, index) => {
+                total += item.preco;
+
+                const li = document.createElement("li");
+                li.innerHTML = `
+        <span>${item.nome} - R$ ${item.preco.toFixed(2)}</span>
+        <button class="remover" onclick="removerItem(${index})">X</button>
+      `;
+                lista.appendChild(li);
+            });
+
+            totalTexto.textContent = `Total: R$ ${total.toFixed(2)}`;
+        }
+
+        function salvarCarrinho() {
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        }
+
+        // Atualiza o carrinho ao carregar a página
+        atualizarCarrinho();
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+
+            alert("Compra finalizada com sucesso!");
+
+            carrinho = [];
+            salvarCarrinho();
+            atualizarCarrinho();
+            fecharCarrinho();
+        }
+
+        function adicionarAoCarrinho(nome, preco) {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+            carrinho.push({ nome, preco });
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+            alert("Produto adicionado ao carrinho!");
+        }
+
+    </script>
+    
+</body>
+</html>

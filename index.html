@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Catálogo de Produtos</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #a78b62;
+            color: rgb(0, 0, 0);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #000000;
+        }
+
+        a {
+            color: #a88162;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #ecf0f1;
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #a78b62;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 3px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9em;
+        }
+
+        .btn-carrinho {
+            position: fixed;
+            top: 3px;
+            right: 20px;
+            background: #e40707c5;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .carrinho-lateral {
+            position: fixed;
+            top: 0;
+            right: -360px;
+            width: 320px;
+            max-width: 90%;
+            height: 100%;
+            background: #a78b62;
+            box-shadow: -3px 0 10px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+
+        .carrinho-lateral.ativo {
+            right: 0;
+        }
+
+        .carrinho-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #lista-carrinho {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        #lista-carrinho li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .remover {
+            background: #cc8e64da;
+            border: none;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* MOBILE */
+        @media (max-width: 480px) {
+            .carrinho-lateral {
+                width: 100%;
+            }
+        }
+
+        .finalizar {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .finalizar:hover {
+            background: #43a047;
+        }
+
+        .search-container {
+            display: flex;
+            /* Alinha itens lado a lado */
+            align-items: center;
+            border-radius: 20px;
+            background-color: #f0f0f0;
+            padding: 5px;
+            width: 300px;
+            
+
+        }
+
+        .search-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 6px;
+            width: 90%;
+        }
+
+        .search-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+    </style>
+    <link rel="shortcut icon" href="./imges/506053733_17843473647514720_6293709816935923438_n.jpg" type="image/x-icon">
+</head>
+</head>
+
+<body>
+    <header class='header'>
+        <div class ='title-container'>
+        <h1>Bem-vinda(o) ao meu site!</h1>
+        <p>Aqui você vai encontrar todos os meus produtos.</p>
+        </div>
+
+                <div class="search-container">
+            <input type="text" class="search-input" placeholder="Pesquisar...">
+            <button class="search-button">
+                <img src="lupa.png" alt="Buscar">
+            </button>
+        </div>
+
+        
+        <!-- BOTÃO NO HEADER -->
+        <button class="btn-carrinho" onclick="abrirCarrinho()">🛒</button>
+
+        <!-- ABA LATERAL -->
+        <div id="carrinho-lateral" class="carrinho-lateral">
+            <div class="carrinho-header">
+                <h2>Carrinho</h2> <br>
+                <span class="fechar" onclick="fecharCarrinho()">✖</span>
+                <ul id="lista-carrinho"></ul>
+
+
+            </div>
+
+            <ul id="lista-carrinho"></ul>
+
+            <p id="total">Total: R$ 0,00</p>
+
+            <button class="finalizar" onclick="finalizarCompra()">
+                Finalizar compra
+            </button>
+        </div>
+
+
+        <div id="carrinho-lateral" class="carrinho-lateral">
+            <div class="carrinho-header">
+                <h2>Carrinho</h2>
+                <span class="fechar" onclick="fecharCarrinho()">✖</span>
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+    <main>
+        <section id="contato">
+            <h2>Como você pode me contatar?</h2>
+            <p><a href="./contato.html">Clique aqui para ver os meios de contato.</a></p>
+        </section>
+
+        <section id="catalogo">
+            <h2>Catálogo de Produtos</h2>
+            <ul>
+                <li><a href="./produto1.html">produto 1</a></li>
+                <li><a href="./produto2.html">produto 2</a></li>
+                <li><a href="./produto3.html">produto 3</a></li>
+                <li>Produto 4</li>
+                <li>Produto 5</li>
+                <li>Produto 6</li>
+                <li>Produto 7</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Meu Site de Produtos</p>
+    </footer>
+
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+        function abrirCarrinho() {
+            document.getElementById("carrinho-lateral").classList.add("ativo");
+        }
+
+        function fecharCarrinho() {
+            document.getElementById("carrinho-lateral").classList.remove("ativo");
+        }
+
+        function adicionarAoCarrinho(nome, preco) {
+            carrinho.push({ nome, preco });
+            salvarCarrinho();
+            atualizarCarrinho();
+            abrirCarrinho();
+        }
+
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            salvarCarrinho();
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const lista = document.getElementById("lista-carrinho");
+            const totalTexto = document.getElementById("total");
+
+            lista.innerHTML = "";
+            let total = 0;
+
+            carrinho.forEach((item, index) => {
+                total += item.preco;
+
+                const li = document.createElement("li");
+                li.innerHTML = `
+        <span>${item.nome} - R$ ${item.preco.toFixed(2)}</span>
+        <button class="remover" onclick="removerItem(${index})">X</button>
+      `;
+                lista.appendChild(li);
+            });
+
+            totalTexto.textContent = `Total: R$ ${total.toFixed(2)}`;
+        }
+
+        function salvarCarrinho() {
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        }
+
+        // Atualiza o carrinho ao carregar a página
+        atualizarCarrinho();
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+
+            alert("Compra finalizada com sucesso!");
+
+            carrinho = [];
+            salvarCarrinho();
+            atualizarCarrinho();
+            fecharCarrinho();
+        }
+
+    </script>
+
+</body>
+
+</html>
